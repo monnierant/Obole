@@ -45,7 +45,8 @@ public class DonateEventListener implements Listener {
 					List<String> commands = plugin.getConfig().getStringList("packages." + pack + ".commands");
 					if (!plugin.getConfig().getBoolean("settings.cumulativepackages")) {
 						if (amount.equals(price) || (amount + "0").equals(price)) {
-							r.updateString("expires", plugin.getExpiresDate(pack));
+							//r.updateString("expires", plugin.getExpiresDate(pack));
+							plugin.doQuery("UPDATE donations SET expires = '" + plugin.getExpiresDate(pack) + "' WHERE id = " + r.getInt("id") + ";");
 							for (String cmnd : commands) {
 								plugin.getServer().dispatchCommand(plugin.getServer().getConsoleSender(), cmnd.replace("%player", user).replace("%amount", plugin.parseAmount(amount)));
 							}
@@ -53,7 +54,8 @@ public class DonateEventListener implements Listener {
 					} else {
 						Double total = plugin.getTotalDonated(r.getString("username")) + amount;
 						if (total.equals(price) || (total + "0").equals(price)) {
-							r.updateString("expires", plugin.getExpiresDate(pack));
+							//r.updateString("expires", plugin.getExpiresDate(pack));
+							plugin.doQuery("UPDATE donations SET expires = '" + plugin.getExpiresDate(pack) + "' WHERE id = " + r.getInt("id") + ";");
 							for (String cmnd : commands) {
 								plugin.getServer().dispatchCommand(plugin.getServer().getConsoleSender(), cmnd.replace("%player", user).replace("%amount", plugin.parseAmount(amount)));
 							}
