@@ -433,7 +433,7 @@ public class Obole extends JavaPlugin {
 		Integer maxx = Math.max(x1, x2);
 		Integer maxy = Math.max(y1, y2), maxz = Math.max(z1, z2);
 		List<String> li = getConfig().getStringList("signwall-format");
-		for (Integer x = minx; x <= maxx; x++) for (Integer y = miny; y <= maxy; y++) for (Integer z = minz; z <= maxz; z++) {
+		for (Integer y = maxy; y >= miny; y--) for (Integer x = minx; x <= maxx; x++) for (Integer z = minz; z <= maxz; z++) {
 			Block b = getServer().getWorld(getConfig().getString("signwall.2.w")).getBlockAt(x, y, z);
 			Sign sign = (Sign)b.getState();
 			if (sign.getLine(0).isEmpty() || sign.getLine(0) == null) {
